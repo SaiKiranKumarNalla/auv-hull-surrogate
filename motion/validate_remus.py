@@ -222,7 +222,20 @@ def plot_case(case, t, X, path):
 # ---------------------------------------------------------------------------
 
 def main():
+    """Reference = trimmed vehicle (B = W, decision 2026-11-30, plan/DECISIONS.md);
+    the thesis W/B (9 N net buoyancy, Table A.1) is run as a sensitivity case."""
+    import copy
     params = load_params()
+    trimmed = copy.deepcopy(params)
+    trimmed["vehicle"]["B"] = trimmed["vehicle"]["W"]
+    run_config(trimmed, "REFERENCE: trimmed, B = W (our assumption)", "")
+    print()
+    run_config(params, "SENSITIVITY: W/B as printed (Table A.1, B - W = 9 N)", "_buoyant")
+    return 0  # always exit 0; the orchestrator decides about failures
+
+
+def run_config(params, label, suffix):
+    print("=== " + label)
     model = RemusModel(params)
 
     ic = params["initial_conditions"]
@@ -242,7 +255,7 @@ def main():
         t, X, _F = model.simulate(x0, inputs_fn, t_end)
         all_rows.extend((case,) + row
                         for row in measure_case(case, target, segments, t, X))
-        slug = case.replace(" ", "_")
+        slug = case.replace(" ", "_") + suffix
         plot_case(case, t, X, os.path.join(RESULTS_DIR, slug + ".png"))
         if "rudder" in case:
             diameter = turning_diameter(segments, t, X)
@@ -260,7 +273,6 @@ def main():
               "(report only, no published target)" % diameter)
     print()
     print("figures written to %s" % RESULTS_DIR)
-    return 0  # always exit 0; the orchestrator decides about failures
 
 
 if __name__ == "__main__":

@@ -1,4 +1,5 @@
 # Decisions (newest first)
+- 2026-11-30 — REMUS reference = trimmed vehicle (B = W), owner's choice; thesis W/B (9 N buoyant) kept as a sensitivity run in `motion/validate_remus.py`. Coefficients stay as printed in Appendix B (no tuning to match curves).
 - 2026-11-29 — Mode: autonomous with tutor log (`docs/guide/`); Claude orchestrates, Mistral Vibe implements. All data in the bucket only.
 - 2026-11-29 — Compute: GCP free credit, cap €140.
 - 2026-11-29 — Corpus keeps **15** conditions (3,000 runs); the "13" in VARIANT_RANGES.md was wrong.
