@@ -1,0 +1,37 @@
+{
+ "category": "myring",
+ "hull": {
+  "family": "myring",
+  "params": {
+   "a": 0.28558087158203127,
+   "b": 0.7722239990234375,
+   "c": 0.1794676818847656,
+   "d": 0.10645996856689453,
+   "n": 3.2903332710266113,
+   "theta_deg": 3.211130142211914
+  }
+ },
+ "fins": [],
+ "provenance": {
+  "source": "vardhan_data",
+  "status": "verified",
+  "note": "Vardhan 2023 test hull 466, bare as in the paper"
+ },
+ "variant": {
+  "base": "paper_b",
+  "index": 5,
+  "features": {
+   "a_mm": 285.58087158203125,
+   "b_mm": 772.2239990234375,
+   "c_mm": 179.46768188476562,
+   "d_mm": 106.45996856689453,
+   "n": 3.2903332710266113,
+   "theta_deg": 3.211130142211914,
+   "L_over_d": 11.621951134738401,
+   "test_index": 466,
+   "paper_drag_N": 3.396977663040161
+  },
+  "redraws": 0,
+  "split": "paper"
+ }
+}

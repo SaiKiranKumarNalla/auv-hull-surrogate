@@ -69,6 +69,9 @@ solve() {
   tar czf ~/out/pack_${s}.tgz --exclude='processor*' --exclude='0.orig' $s
   if gcloud storage cp ~/out/pack_${s}.tgz "$DEST/$id.tgz" > /dev/null 2>&1; then echo "UPLOADED $id $(du -h ~/out/pack_${s}.tgz | cut -f1)" >> $LOG; rm -f ~/out/pack_${s}.tgz; else echo "UPLOAD_FAILED $id (archive kept in ~/out)" >> $LOG; fi
   mkdir -p ~/out/small/$id; cp -r $s/postProcessing $s/log.* $s/case.json $s/*_gate.txt ~/out/small/$id/ 2>/dev/null
+  # small copy (forces, coeffs, planes, logs, case.json, gates; ~1 MB) also to the bucket, so training never
+  # needs the 100 MB archives: <bucket>/<prefix>_small/<shape>/<condition>/
+  gcloud storage cp -r ~/out/small/$id/* "${DEST}_small/$id/" > /dev/null 2>&1 || echo "SMALL_UPLOAD_FAILED $id" >> $LOG
 }
 export -f mesh solve settled band uploaded
 ls -d ~/cases/*/*/ | xargs -P 4 -I{} bash -c 'mesh {}'

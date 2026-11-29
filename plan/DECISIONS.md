@@ -1,4 +1,9 @@
 # Decisions (newest first)
+- 2026-11-29 — Mode: autonomous with tutor log (`docs/guide/`); Claude orchestrates, Mistral Vibe implements. All data in the bucket only.
+- 2026-11-29 — Compute: GCP free credit, cap €140.
+- 2026-11-29 — Corpus keeps **15** conditions (3,000 runs); the "13" in VARIANT_RANGES.md was wrong.
+- 2026-11-29 — Motion model this week: static derivatives from CFD/surrogate; rotary derivatives skipped (formula estimates, flagged); added mass from slender-body formulas.
+- 2026-11-29 — Research question fixed (plan/WEEK_PLAN.md): pretrain on multi-family corpus → fine-tune on Vardhan hulls; UQ/OOD; coefficients for 6-DOF. Supersedes the Phase 2/3 order below.
 - 2026-11-23 — Framing: SciML benchmark (dimensionless groups, physics baseline + learned form factor, physics-informed constraints, failure audit). Phase 1 uses only the existing data (models M0–M4).
 - 2026-11-23 — `~/Projects/hpc-pinn-lab` paused; no new projects until 2026-12-24.
 - 2026-11-17 — Phase 2 reference: Lin et al. 2025 (JMSE 13:310) — CFD captive motion → NN coefficient identification → MPC. Phase 1 (drag under practical conditions) stays this week's scope.
