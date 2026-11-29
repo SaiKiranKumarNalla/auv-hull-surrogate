@@ -1,0 +1,39 @@
+{
+  "_source": "Prestero 2001, MIT SM thesis 'Verification of a Six-Degree of Freedom Simulation Model for the REMUS AUV' (dspace.mit.edu/handle/1721.1/65068). Values transcribed by Claude 2026-11-29 from the owner's PDF; table numbers given per group. Body origin at the centre of buoyancy; x forward, y starboard, z down (Fig. 3-1). SI units, angles in rad.",
+  "_notes": [
+    "Hydrodynamic coefficients are Appendix B (Tables B.1, B.2): these INCLUDE the Table 8.2 adjustment factors used for the published simulations.",
+    "Inconsistency in the source: Table 8.2 says Zww was multiplied by 10, but Table B.1 lists Zww = -1.31e2 (unadjusted value of Table 4.2) while Yvv = -1.31e3. Table 8.2 says Mqq x12.5, but B.2 gives -1.88e2 = 20 x (-9.40). We use Appendix B as printed and flag both.",
+    "Weight/buoyancy: Table 2.3 gives B = 306 N; Table A.1 gives measured B = 308 N. Table A.1 (measured) is used here.",
+    "Yrr = +6.32e-1 as printed (Table B.1/C.2); Zqq = -6.32e-1."
+  ],
+  "vehicle": {
+    "rho": 1030.0, "_rho_src": "Table A.1 (+1.03e3 kg/m3)",
+    "g": 9.81, "_g_src": "standard gravity (not in thesis tables)",
+    "W": 299.0, "B": 308.0, "_WB_src": "Table A.1",
+    "rG": [0.0, 0.0, 0.0196], "rB": [0.0, 0.0, 0.0], "_cg_src": "Table A.4 (wrt CB)",
+    "Ixx": 0.177, "Iyy": 3.45, "Izz": 3.45, "_I_src": "Table 2.6",
+    "L": 1.33, "d": 0.191, "_Ld_src": "Table 2.1",
+    "delta_max_deg": 13.6, "_dmax_src": "Table 2.2"
+  },
+  "forces": {
+    "Xuu": -1.62, "Xudot": -0.930, "Xwq": -35.5, "Xqq": -1.93, "Xvr": 35.5, "Xrr": -1.93, "Xprop": 3.86,
+    "Yvv": -1310.0, "Yrr": 0.632, "Yuv": -28.6, "Yvdot": -35.5, "Yrdot": 1.93, "Yur": 5.22, "Ywp": 35.5, "Ypq": 1.93, "Yuudr": 9.64,
+    "Zww": -131.0, "Zqq": -0.632, "Zuw": -28.6, "Zwdot": -35.5, "Zqdot": -1.93, "Zuq": -5.22, "Zvp": -35.5, "Zrp": 1.93, "Zuuds": -9.64,
+    "_src": "Table B.1"
+  },
+  "moments": {
+    "Kpp": -0.130, "Kpdot": -0.0704, "Kprop": -0.543,
+    "Mww": 3.18, "Mqq": -188.0, "Muw": 24.0, "Mwdot": -1.93, "Mqdot": -4.88, "Muq": -2.00, "Mvp": -1.93, "Mrp": 4.86, "Muuds": -6.15,
+    "Nvv": -3.18, "Nrr": -94.0, "Nuv": -24.0, "Nvdot": 1.93, "Nrdot": -4.88, "Nur": -2.00, "Nwp": -1.93, "Npq": -4.86, "Nuudr": -6.15,
+    "_src": "Table B.2"
+  },
+  "initial_conditions": {"u": 1.54, "phi_deg": -5.0, "_src": "Table 8.1"},
+  "validation_targets": [
+    {"case": "rudder step", "input": "0 for 10 s, delta_r = +4 deg for 25 s, then -4 deg for 30 s (Sec. 8.3)",
+     "published": "steady yaw rate about -10 deg/s during +4 deg rudder (Fig. 8-2 simulator; field data Fig. 7-7: about 10 deg/s for about 4 deg rudder)", "tolerance": "+-20 %"},
+    {"case": "pitch up", "input": "0 for 2 s, delta_s = -4 deg for 2 s (Sec. 8.4.1)",
+     "published": "depth change about -0.5 m (rising) and pitch about +20 to +25 deg at t = 4 s (Figs. 8-7, 8-10)", "tolerance": "+-30 %"},
+    {"case": "pitch down", "input": "0 for 2 s, delta_s = +8 deg for 2 s (Sec. 8.4.2)",
+     "published": "depth change about +0.6 m and pitch about -30 to -37 deg at t = 4 s (Figs. 8-12, 8-15; text says about 30 deg)", "tolerance": "+-30 %"}
+  ]
+}
