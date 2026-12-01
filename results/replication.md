@@ -24,6 +24,5 @@ Source: `results/benchmark.csv`
 
 Mean absolute difference ≈ 1.1 %. Two runs (test 12, test 594) reached the 500-iteration cap; drag std over the
 last 50 iterations was ≤ 0.04 %.
-Source: `results/cfd_validation/validation_results.csv`; paper drag from
-`reference/.../trained_NN_surrogate_and_optim_in_loop/data/dataware/test_data.txt` (0-based row = test index).
-TODO: confirm the generating script uses the same 0-based test index.
+Source: [`validation_results.csv`](cfd_validation/validation_results.csv) · parity plot: [`validation_parity.png`](cfd_validation/validation_parity.png) · paper drag from
+`reference/.../trained_NN_surrogate_and_optim_in_loop/data/dataware/test_data.txt` (0-based row = test index, matching `cfd/paper_hulls.py`). Full write-up: [`docs/REPLICATION.md`](../docs/REPLICATION.md).

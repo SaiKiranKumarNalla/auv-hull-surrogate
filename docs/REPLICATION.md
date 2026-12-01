@@ -1,12 +1,50 @@
-# Pilot A: replication of Vardhan et al. 2023
+# Replication of Vardhan et al. (2023)
 
 Paper: *Sample-Efficient and Surrogate-Based Design Optimization of Underwater Vehicle Hulls*
-([arXiv 2304.12420](https://arxiv.org/abs/2304.12420)). Same 3,021 OpenFOAM simulations of Myring hulls, same split,
-models rebuilt independently and benchmarked fairly. [Back to the project page](../README.md)
+([arXiv:2304.12420](https://arxiv.org/abs/2304.12420)). Same 3,021 OpenFOAM simulations of Myring hulls (2,400 train /
+621 test), OpenFOAM CFD cross-check on held-out hulls, and neural/physics-hybrid surrogates rebuilt independently and
+benchmarked fairly. [Back to the project page](../README.md)
 
-![Pilot A results](../results/phase1_summary.png)
+## 1. OpenFOAM CFD pipeline vs. paper CFD (6 validation hulls)
 
-## Key findings
+Our OpenFOAM `simpleFoam` ($k$-$\omega$ SST) setup reproduces the paper's reference CFD drag across extreme, fat,
+typical, slender, and `swordfish1` hulls within **$\pm 2.8\,\%$** (mean absolute error **$1.1\,\%$**):
+
+![OpenFOAM drag parity vs Vardhan et al. 2023](../results/cfd_validation/validation_parity.png)
+
+| Held-out hull (0-based `test_data.txt`) | Regime | Paper CFD drag (N) | Our OpenFOAM (N) | Diff (%) |
+|---|---|---:|---:|---:|
+| `test 12` | extreme | 2.691 | 2.701 | +0.4 % |
+| `test 299` | fat | 6.224 | 6.049 | −2.8 % |
+| `test 466` | slender | 3.397 | 3.401 | +0.1 % |
+| `test 357` | typical | 6.486 | 6.624 | +2.1 % |
+| `test 594` | very slender | 2.346 | 2.353 | +0.3 % |
+
+Two runs (`test 12`, `test 594`) reached the 500-iteration cap with drag std $\le 0.04\,\%$ over the last 50 iterations.
+Raw output: [results/cfd_validation/validation_results.csv](../results/cfd_validation/validation_results.csv).
+
+## 2. Surrogate replication & physics-hybrid benchmark (621 test hulls, 5 seeds)
+
+![Surrogate replication results](../results/phase1_summary.png)
+
+| Model | Seeds | Mean MAPE (%) | Range (min–max) | Fat hulls ($L/d < 7$) |
+|---|---:|---:|---:|---:|
+| `M0` friction-line physics | 1 | 4.68 % | 4.68 % | 18.5 % |
+| `M1` paper network (our copy) | 5 | 9.68 % | 1.84–40.14 % | 17.6 % |
+| `M1a` paper code as run (`lr=1e-3`, no dropout) | 5 | 2.68 % | 1.86–3.22 % | 15.8 % |
+| `M1b` paper text as written (`lr=3e-4`, dropout `0.2`) | 5 | 8.38 % | 7.13–8.88 % | 19.8 % |
+| `M2` boosted trees | 5 | 3.37 % | 3.28–3.54 % | 15.1 % |
+| `M3` Gaussian process (Matérn 2.5) | 1 | 2.06 % | 2.06 % | 16.6 % |
+| `M5` small modern MLP (SiLU) | 5 | 3.16 % | 2.74–3.54 % | 17.5 % |
+| `MLP` physics inputs → drag | 5 | 2.49 % | 1.75–3.29 % | 16.2 % |
+| `MLP` raw inputs → correction | 5 | 1.81 % | 1.63–2.00 % | 13.4 % |
+| `MLP` physics inputs → correction | 5 | 1.71 % | 1.56–2.15 % | 12.4 % |
+| `M4` hybrid + monotonicity penalty | 5 | 1.69 % | 1.41–2.11 % | 13.0 % |
+| **`M6` deep ensemble (5 × `M4`)** | 1 | **1.59 %** | **1.59 %** | **11.8 %** |
+
+*Note: `M1` seed 0 diverged to `40.14 %` MAPE while seeds 1–4 scored `1.84–2.20 %`.*
+
+### Key findings
 1. **The paper's result is reproduced.** Their network, trained as their code runs it, reaches **1.86 %** MAPE
    on its best seed (paper: **1.85 %**). The typical result is **2.68 ± 0.49 %** over 5 seeds.
 2. **The paper's number is optimistic.** Their script retrains and keeps runs based on **test-set** error.
@@ -49,7 +87,7 @@ models rebuilt independently and benchmarked fairly. [Back to the project page](
    | M4 hybrid | 15.1 % |
    | Physics formula alone | 18.5 % |
 
-   This is the motivation for Phase 2 CFD.
+   This is the motivation for our new multi-condition CFD corpus.
 8. **Uncertainty.** The ensemble's ±2σ band covers only 78 % of test hulls (ideal 95 %), so it is under-dispersed.
 
 ## Models
