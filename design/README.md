@@ -13,5 +13,5 @@ Requires `pip install manifold3d` (boolean union of hull and fins).
 | `samples/`, `samples_full/` | Binary STL exports (bare hulls; hulls with appendages) |
 
 Each design is a JSON dict, so every corpus run stores the exact geometry recipe next to its CFD results.
-Bills are blended into the body (one surface), fin roots are filleted and fin tips rounded (see `../plan/HARNESS.md`).
+Bills are blended into the body (one surface), fin roots are filleted and fin tips rounded (see `../docs/PIPELINE.md`).
 Not yet modelled: hinge gaps, fin dihedral, non-symmetric sections, propeller/thruster.

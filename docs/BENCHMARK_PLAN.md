@@ -1,8 +1,7 @@
-# Study plan: CFD corpus → surrogates → PINN and operator benchmark
+# Benchmark study design: CFD corpus → surrogates → PINN and operator models
 
 Goal: one validated CFD corpus of AUV designs, and on it an honest comparison of physics-AI architectures
-(plain NN, PINN, FNO, graph networks, Transolver). Motion simulation comes later, only for the designs that
-survive the funnel. Fixed on 2026-11-23, before any corpus run.
+(plain NN, PINN, FNO, graph networks, Transolver), coupled with a 6-DOF vehicle dynamics simulator (`motion/`).
 
 ```mermaid
 flowchart LR
@@ -11,7 +10,7 @@ flowchart LR
     B --> D["Study 2<br/>Field models<br/>GNN · FNO · Transolver"]
     C --> E["Funnel<br/>best designs"]
     D --> E
-    E --> F["Later<br/>Fossen 6-DOF<br/>motion simulator"]
+    E --> F["6-DOF motion<br/>validation & control"]
     style A fill:#E1F5EE,stroke:#0F6E56
     style F fill:#F1EFE8,stroke:#888780,stroke-dasharray: 4 3
 ```
@@ -38,12 +37,12 @@ flowchart TB
 
 | Decision | Choice | Why |
 |---|---|---|
-| Shapes vs conditions | 10 variants × 15 conditions | Every shape gets drag and side-force curves vs speed and angle, which the later motion model needs |
+| Shapes vs conditions | 10 variants × 15 conditions | Every shape gets drag and side-force curves vs speed and angle, which the 6-DOF motion model needs |
 | Density and velocity | Varied through the Reynolds number | In incompressible flow they only enter through Re and dynamic pressure; varying both separately repeats runs |
 | Condition sampling | Latin hypercube per shape, plus a 0° cruise anchor | No shape/condition correlation, so no coverage bias |
 | Mesh | One recipe for every run (~700K, 600-iteration cap) | Mixing fidelities would hide mesh error inside the design effect |
 | Mesh-error check | ~50 runs repeated at ~1.2M cells | Reported as uncertainty, never used for training |
-| Waves | Not in this corpus | Needs a free-surface solver (10–50× cost); later, as a depth parameter |
+| Waves | Not in this study | Needs a free-surface solver (10–50× cost); deferred to future work |
 | Geometry | Every shape passes the quality gate (`design/quality.py`) | No bad junctions or needle tips reach the mesher |
 
 The 15 flow conditions (dimensionless: body length 1, U = 1, Re = 1/ν; the body is rotated, flow is always +x):
@@ -60,9 +59,9 @@ The 15 flow conditions (dimensionless: body length 1, U = 1, Re = 1/ν; the body
 | 14 | 5° | 0° | 3×10⁶ | small-angle (linear) manoeuvring range |
 | 15 | 30° | 0° | 3×10⁶ | edge of the steady range (flagged if it does not settle) |
 
-Broadside flow (90° side or top) is excluded: it sheds vortices and steady RANS cannot settle (pilot, 23 Nov).
+Broadside flow (90° side or top) is excluded: it sheds vortices and steady RANS cannot settle.
 
-Variant ranges per base, gallery and split assignment: [VARIANT_RANGES.md](VARIANT_RANGES.md)
+Variant ranges per base, gallery and split assignment: [VARIANTS.md](VARIANTS.md)
 (200/200 variants pass the geometry gate; 136 train, 34 unseen-variant, 30 unseen-base).
 
 Test splits, fixed before training:
@@ -73,13 +72,10 @@ Test splits, fixed before training:
 | Unseen base | 3 of the 20 bases entirely | New kind of vehicle |
 | Unseen condition | Top of the speed range, angles above 9° | Extrapolation |
 
-Budget (from the pilot, 4–8 VM-minutes per run): ~150–200 VM-hours (≈ €200–260 on demand, €70–90 on spot). Storage ≈ 300–350 GB at the measured 70–130 MB per run.
-A 40-shape pilot runs first to measure failure rate, runtime and convergence.
-
 ## Study 1b: PINN ladder
 
 Data-free PINNs work for laminar, smooth problems (e.g. Gammaidoni et al., *Computers & Fluids* 2026,
-microchannels). Our flows are turbulent (Re ~10⁶), 3D and finned. The ladder finds where they stop working.
+microchannels). These flows are turbulent (Re ~10⁶), 3D and finned. The ladder identifies where they stop working.
 
 ```mermaid
 flowchart LR

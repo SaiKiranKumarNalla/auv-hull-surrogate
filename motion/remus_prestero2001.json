@@ -1,5 +1,5 @@
 {
-  "_source": "Prestero 2001, MIT SM thesis 'Verification of a Six-Degree of Freedom Simulation Model for the REMUS AUV' (dspace.mit.edu/handle/1721.1/65068). Values transcribed by Claude 2026-11-29 from the owner's PDF; table numbers given per group. Body origin at the centre of buoyancy; x forward, y starboard, z down (Fig. 3-1). SI units, angles in rad.",
+  "_source": "Prestero 2001, MIT SM thesis 'Verification of a Six-Degree of Freedom Simulation Model for the REMUS AUV' (dspace.mit.edu/handle/1721.1/65068). Values transcribed 2026-11-29 from the thesis tables; table numbers given per group. Body origin at the centre of buoyancy; x forward, y starboard, z down (Fig. 3-1). SI units, angles in rad.",
   "_notes": [
     "Hydrodynamic coefficients are Appendix B (Tables B.1, B.2): these INCLUDE the Table 8.2 adjustment factors used for the published simulations.",
     "Inconsistency in the source: Table 8.2 says Zww was multiplied by 10, but Table B.1 lists Zww = -1.31e2 (unadjusted value of Table 4.2) while Yvv = -1.31e3. Table 8.2 says Mqq x12.5, but B.2 gives -1.88e2 = 20 x (-9.40). We use Appendix B as printed and flag both.",

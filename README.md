@@ -1,7 +1,7 @@
-# AUV Physics-AI Lab
+# AUV Hull Surrogate
 
-**An agentic CFD harness for underwater-vehicle design, and a fair benchmark of physics-AI architectures
-(NN, PINN, FNO, graph networks) on the data it produces.**
+**An automated OpenFOAM CFD pipeline, 6-DOF vehicle dynamics validation, and fair benchmark of physics-AI
+architectures (NN, PINN, FNO, graph networks) on the data it produces.**
 
 ![Core designs](docs/img/hero.png)
 
@@ -11,20 +11,19 @@
 | | |
 |---|---|
 | **The question** | How well can modern physics-AI models replace CFD for vehicle design, and which architecture wins where? |
-| **Part 1: the harness** | An automated, agent-operated pipeline: design recipe → geometry check → mesh → OpenFOAM → checked result |
+| **Part 1: the pipeline** | Automated OpenFOAM pipeline: design recipe → geometry check → mesh → OpenFOAM → checked result |
 | **Part 2: the benchmark** | One validated corpus, many architectures, the same test splits, honest failure analysis |
-| **Status** | Harness core built and validated · paper replication done · corpus pilot next |
+| **Part 3: 6-DOF dynamics** | Fossen 6-DOF simulator & REMUS 100 validation ([`motion/`](motion/), [details](docs/guide/D-motion.md)) |
+| **Status** | Pipeline & 6-DOF core validated · paper replication done · multi-family CFD corpus running |
 
 ---
 
-## 1 · The harness: from design recipe to verified CFD sample
+## 1 · The pipeline: from design recipe to verified CFD sample
 
 ![Pipeline](docs/img/pipeline.png)
 
 Every sample goes through the same automated stages. Each stage has a **gate**: a sample that fails is logged and
-rejected, never silently kept. AI coding agents (Claude Code, Codex) operate the harness through
-[`AGENTS.md`](AGENTS.md): they launch runs, read the gate reports and triage failures. A human approves anything
-that costs money.
+rejected, never silently kept.
 
 ```mermaid
 flowchart LR
@@ -37,18 +36,15 @@ flowchart LR
     G -->|fail| R["Rejected<br/>with reason"]
     MG -->|fail| R
     RG -->|fail| R
-    A(["AI agent<br/>runs · reads gates · triages"]) -.-> S
-    A -.-> R
     style G fill:#EEEDFE,stroke:#534AB7
     style MG fill:#EEEDFE,stroke:#534AB7
     style RG fill:#EEEDFE,stroke:#534AB7
     style R fill:#FCEBEB,stroke:#A32D2D
-    style A fill:#E1F5EE,stroke:#0F6E56
 ```
 
 | Stage | What it guarantees | Evidence |
 |---|---|---|
-| **Geometry gate** | One watertight solid; no needle fin tips, no collars where parts merge | 20/20 core designs and 200/200 variants pass. [Before/after](plan/HARNESS.md) |
+| **Geometry gate** | One watertight solid; no needle fin tips, no collars where parts merge | 20/20 core designs and 200/200 variants pass. [Before/after](docs/PIPELINE.md) |
 | **Mesh** | Same validated recipe for every run (~700K cells, prism layers at y⁺ ≈ 30) | Grid convergence: observed order 1.94, **GCI 0.86 %** |
 | **Local accuracy** | Velocity near fins and in the wake, not only drag | All probe lines within **5 %** of the finest grid |
 | **CFD** | Repeatable meshes, a convergence-based stop rule | Repeat run gives identical drag |
@@ -60,8 +56,8 @@ lessons: <a href="docs/PILOT.md">docs/PILOT.md</a></i></p>
 
 ![Flow fields](docs/img/flow.png)
 
-Details: [pilot run](docs/PILOT.md) · [harness design](plan/HARNESS.md) · [variant ranges and gallery](plan/VARIANT_RANGES.md) ·
-[grid study](results/cfd_gridstudy/)
+Details: [pilot run](docs/PILOT.md) · [pipeline design](docs/PIPELINE.md) · [variant ranges and gallery](docs/VARIANTS.md) ·
+[grid study](results/cfd_gridstudy/) · [REMUS 100 6-DOF](docs/guide/D-motion.md)
 
 ---
 
@@ -104,7 +100,7 @@ Full write-up: [docs/REPLICATION.md](docs/REPLICATION.md)
 - Fixed before training; the test set is used once.
 - Reported per model: accuracy, data needed (scaling curve), training cost, inference time, physical consistency.
 
-Plan: [plan/STUDY_PLAN.md](plan/STUDY_PLAN.md) · Literature: [docs/REFERENCES.md](docs/REFERENCES.md)
+Plan: [docs/BENCHMARK_PLAN.md](docs/BENCHMARK_PLAN.md) · Literature: [docs/REFERENCES.md](docs/REFERENCES.md)
 
 ---
 
@@ -114,9 +110,10 @@ Plan: [plan/STUDY_PLAN.md](plan/STUDY_PLAN.md) · Literature: [docs/REFERENCES.m
 |---|---|
 | [`design/`](design/) | Parametric geometry, 20 core designs, variants, geometry gate |
 | [`cfd/`](cfd/) | OpenFOAM case generator, post-processing, GCP run scripts |
+| [`motion/`](motion/) | Fossen 6-DOF vehicle simulator & REMUS 100 validation |
 | [`models/`](models/), [`notebooks/`](notebooks/) | Surrogate models and the Pilot A benchmark |
 | [`results/`](results/) | Grid study, custom CFD cases, benchmark tables |
-| [`plan/`](plan/), [`docs/`](docs/) | Study plan, harness design, replication write-up, [key references](docs/REFERENCES.md) |
+| [`docs/`](docs/) | Pipeline design, variant ranges, benchmark plan, replication write-up, [key references](docs/REFERENCES.md) |
 
 ## Reproduce
 

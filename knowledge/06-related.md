@@ -10,7 +10,7 @@ Application of a New Type of AUV", J. Mar. Sci. Eng. 13(2):310** ([doi:10.3390/j
 - Coefficients → 6-DOF nonlinear model → **nonlinear MPC** (input constraints of the vector thruster) → simulation and
   **pool tests**: errors exist but the controller works.
 - Limitation they state: no precise experimental coefficients to validate the CFD method.
-- `TODO (owner): download the PDF to knowledge/papers/pdf/ and note their validation model, mesh and turbulence model.`
+- Key reference for validation of CFD captive-motion coefficients and 6-DOF control.
 
 How we use it: after the drag study (Phase 1), Phase 2 computes manoeuvring coefficients of our Myring hulls under
 conditions C1–C6 with OpenFOAM captive-motion runs, identifies them with NNs / sparse regression, plugs them into

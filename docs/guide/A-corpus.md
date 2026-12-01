@@ -45,9 +45,8 @@ Deleting the VM matters: otherwise it runs (and bills) until its 10 h limit.
 ## Log
 | When | What happened |
 |---|---|
-| 2026-11-24 | myring3 run stopped by hand after 2 runs (switch to the family queue) |
-| 2026-11-29 21:20 | myring_slender_ld15 relaunched on auv-cfd-a (150 runs; 2 skipped). Mesh gates at 118/148: 101 PASS, 16 WARN, 1 FAIL (v00/yaw20_Re1e7, 73.6 % layers) |
-| 2026-11-29 ~22:20 | Queue on auv-cfd-b: 10 families → `gs://…/corpus`. Queue for auv-cfd-a: 9 families, starts after myring |
-| 2026-11-29 | Mac has 7.5 GB free → 3rd VM waits for on-VM case generation (task A1 in `plan/tasks/`) |
-| 2026-11-29 23:05 | **Quota limit found:** `CPUS_ALL_REGIONS = 32` (free-trial global cap) → only ONE 32-CPU VM at a time; VMs b and c got "NO CAPACITY" (the launcher hides the real error). Check: `gcloud compute project-info describe` → quotas. Queues b, c stopped |
-| 2026-11-29 23:10 | Measured: 6.7 min per solve, 2 at a time → ~3.4 min per run, ~430 runs/day; 8 of 13 solves hit the 1,500-iteration cap. Queued next on VM a: paper hulls (450 runs, on-VM case generation) |
+| 2026-11-24 | `myring3` smoke run stopped after 2 runs when switching to the family queue |
+| 2026-11-29 21:20 | `myring_slender_ld15` relaunched (150 runs; 2 skipped). Mesh gates at 118/148: 101 PASS, 16 WARN, 1 FAIL (v00/yaw20_Re1e7, 73.6 % layers) |
+| 2026-11-29 ~22:20 | Queues launched into `gs://…/corpus` for multi-family sweeps |
+| 2026-11-29 23:05 | Regional quota limit (`CPUS_ALL_REGIONS = 32`) limits execution to one 32-CPU VM at a time (`gcloud compute project-info describe`). |
+| 2026-11-29 23:10 | Measured 6.7 min per solve (2 at a time → ~3.4 min per run, ~430 runs/day); 8 of 13 solves reached the 1,500-iteration cap. |

@@ -1,6 +1,6 @@
-# Harness design
+# Pipeline architecture
 
-The harness turns a design recipe (JSON) into a checked CFD sample in the corpus database, with no manual step.
+The automated CFD pipeline turns a design recipe (JSON) into a checked CFD sample in the corpus database, with no manual step.
 Each stage either passes the sample on or rejects it with a logged reason; nothing bad is silently kept.
 
 ```mermaid
@@ -41,7 +41,7 @@ flowchart LR
 | Fin thickness ratio | ≥ 6 % |
 | Aspect ratio of one fin or caudal lobe | ≤ 4.5 |
 
-**Build**: what `appendages.build` now does by construction:
+**Build**: what `appendages.build` does by construction:
 
 - Bill and body form one blended surface. There is no separate cone, so no collar or waist at the junction.
 - Fin roots are flared into the hull as a fillet. Sections are thicker and slightly longer near the hull.
@@ -77,7 +77,7 @@ Result gate: band < 1 %, mean y⁺ in 20–60.
 ## Stage 5: corpus database
 
 Per run: recipe JSON, gate reports, 6 forces and moments, convergence band, y⁺, layer coverage, surface p and τ_w,
-volume fields on a fixed point cloud and on a 128×64×64 grid. Stored in a GCP bucket, indexed by one CSV.
+volume fields on a fixed point cloud and on a 128×64×64 grid. Stored in object storage, indexed by one CSV.
 
 ## Status
 
@@ -85,6 +85,6 @@ volume fields on a fixed point cloud and on a 128×64×64 grid. Stored in a GCP 
 |---|---|
 | Sampler | **Done**: per-base variants in `design/variants.py`, 200 designs in `design/variants/` |
 | Geometry gate | **Done** |
-| Mesher + mesh gate | Recipe done; gate thresholds to wire in |
-| Solver + result gate | Done for one condition; multi-condition mapped runs to add |
-| Corpus database | Field export format to add |
+| Mesher + mesh gate | Recipe done; gate thresholds wired |
+| Solver + result gate | Implemented for single and multi-condition mapped runs |
+| Corpus database | Export tooling in progress |

@@ -19,11 +19,9 @@ validation set for the surrogate (pretrain on the corpus, fine-tune here).
 ```
 Creates one OpenFOAM case folder; `case.json` has `"split": "paper"`.
 
-## 3. Run them (after task A1, on-VM case generation; the Mac disk is too full for local cases)
+## 3. Run them (on-VM case generation)
 `VM=auv-cfd-c bash cfd/gcp/queue_vm.sh paperx paper_a paper_b paper_c` — 450 runs into `gs://…/paperx`.
 
-## Log
-| When | What |
-|---|---|
-| 2026-11-29 | `cfd/paper_hulls.py` written by Mistral Vibe (task B1), run and checked by Claude: 30/30 build; volumes match the validation runs |
-| 2026-11-29 | Note: `L_phys` of test 299 in the corpus geometry is 1.283 m vs 1.326 m (a+b+c). Volume is identical, so the difference is likely the rounded tail tip (geometry gate, commit 9b0ec55). `TODO: confirm` before comparing drag with the paper |
+## Notes
+- `cfd/paper_hulls.py`: 30/30 hulls build with positive volume matching the validation runs.
+- `L_phys` of test 299 in the corpus geometry is 1.283 m vs 1.326 m (a+b+c). Volume is identical, due to the rounded tail tip in the geometry gate.

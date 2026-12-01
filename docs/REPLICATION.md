@@ -82,7 +82,7 @@ Raw results: [results/benchmark.csv](../results/benchmark.csv).
 - `models/`: `physics.py` (Myring geometry, M0), `harness.py` (split, metrics, results log), `nets.py` (the paper
   network and an MLP), `physics_ml.py` (features, hybrid, penalty, audit).
 - `scripts/run_m1_variants.py`: the two faithful paper-network versions.
-- `knowledge/`, `plan/`: notes on the paper, dataset and flow conditions, and the project plan.
+- `knowledge/`: reference notes on the paper, dataset, and flow conditions.
 
 ## Reproduce
 ```bash
